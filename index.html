@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acupuncture Safety & Precautions Quiz</title>
+    <style>
+        :root {
+            --primary-blue: #2A5298;
+            --secondary-blue: #1E3C72;
+            --gradient-bg: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --text-dark: #333333;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f0f7ff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: var(--secondary-blue);
+            font-weight: bold;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .question-block p {
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .options label:hover {
+            color: var(--primary-blue);
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            accent-color: var(--primary-blue);
+            transform: scale(1.2);
+        }
+
+        .satisfaction-block {
+            background-color: #f8fbff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px dashed #bcdcff;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #result-section {
+            display: none;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f0f7ff;
+            border: 4px solid var(--primary-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .encouragement {
+            font-size: 20px;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .feedback-list {
+            text-align: left;
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .feedback-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .feedback-list li.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback-list li.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        .correct-answer-hint {
+            display: block;
+            margin-top: 8px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="quiz-section">
+        <h1>Acupuncture Precautions Quiz</h1>
+        
+        <div class="info-bar">
+            <span id="display-id">Participant #--</span>
+            <span id="display-time">Date/Time: --</span>
+        </div>
+
+        <form id="quizForm">
+            <!-- Question 1 -->
+            <div class="question-block">
+                <p><strong>Q1:</strong> During acupuncture, symptoms such as dizziness, chest tightness, blurred vision, sweating, and difficulty breathing are early signs of needle fainting. You should inform the medical staff immediately.</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="true" required> True</label>
+                    <label><input type="radio" name="q1" value="false"> False</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <p><strong>Q2:</strong> Please avoid getting the needle insertion sites wet for 2 hours after your acupuncture treatment.</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="true" required> True</label>
+                    <label><input type="radio" name="q2" value="false"> False</label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <p><strong>Q3:</strong> Each acupuncture session typically lasts for about 15 to 20 minutes.</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="true" required> True</label>
+                    <label><input type="radio" name="q3" value="false"> False</label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <p><strong>Q4:</strong> After acupuncture, it is recommended to drink warm water to help promote metabolism.</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="true" required> True</label>
+                    <label><input type="radio" name="q4" value="false"> False</label>
+                </div>
+            </div>
+
+            <!-- Satisfaction Survey -->
+            <div class="satisfaction-block">
+                <p style="margin-top: 0; font-weight: bold; color: var(--secondary-blue);">How satisfied are you with the health education video?</p>
+                <div class="options" style="flex-wrap: wrap;">
+                    <label><input type="radio" name="satisfaction" value="Very Satisfied" required> Very Satisfied</label>
+                    <label><input type="radio" name="satisfaction" value="Satisfied"> Satisfied</label>
+                    <label><input type="radio" name="satisfaction" value="Neutral"> Neutral</label>
+                    <label><input type="radio" name="satisfaction" value="Dissatisfied"> Dissatisfied</label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Answers</button>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    <div id="result-section">
+        <h1>Quiz Results</h1>
+        <div class="info-bar" style="justify-content: center; gap: 20px;">
+            <span id="result-id"></span>
+            <span id="result-time"></span>
+        </div>
+        
+        <div class="score-circle">
+            <span id="final-score">0</span>
+        </div>
+        
+        <div id="encouragement-text" class="encouragement"></div>
+
+        <ul id="feedback-container" class="feedback-list">
+            <!-- Feedback items injected by JS -->
+        </ul>
+        
+        <div style="margin-top: 20px; font-style: italic; color: #666;">
+            Video Satisfaction: <span id="satisfaction-result" style="font-weight: bold;"></span>
+        </div>
+
+        <button onclick="resetQuiz()" style="background: #28a745;">Take Quiz Again (Next Participant)</button>
+    </div>
+</div>
+
+<script>
+    // 已更新為您正確的 Apps Script 網頁應用程式網址
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwY5nuN3PySV_vItgZpEo_CXFil--8LmhCjz6IwfzzuEE8VSSoURtA45CBnpzFUqKEy/exec';
+
+    let currentParticipantId = 1;
+
+    const answersMap = {
+        q1: { correct: 'true', text: 'During acupuncture, symptoms such as dizziness, chest tightness... are early signs of needle fainting.' },
+        q2: { correct: 'true', text: 'Please avoid getting the needle insertion sites wet for 2 hours after your acupuncture treatment.' },
+        q3: { correct: 'true', text: 'Each acupuncture session typically lasts for about 15 to 20 minutes.' },
+        q4: { correct: 'true', text: 'Drink warm water after acupuncture to help promote metabolism.' }
+    };
+
+    function init() {
+        let storedId = localStorage.getItem('tcmQuizParticipantId');
+        if (storedId) {
+            currentParticipantId = parseInt(storedId);
+        }
+
+        const now = new Date();
+        const dateString = now.toLocaleString('en-US', { 
+            year: 'numeric', month: '2-digit', day: '2-digit', 
+            hour: '2-digit', minute: '2-digit' 
+        });
+
+        document.getElementById('display-id').textContent = `Participant #${currentParticipantId}`;
+        document.getElementById('display-time').textContent = `Date/Time: ${dateString}`;
+        
+        document.getElementById('result-time').textContent = `Time: ${dateString}`;
+        document.getElementById('result-id').textContent = `Participant #${currentParticipantId}`;
+    }
+
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting... (傳送中)";
+
+        let score = 0;
+        let feedbackHTML = '';
+        const formData = new FormData(this);
+        
+        let payload = {};
+
+        for (let i = 1; i <= 4; i++) {
+            const questionKey = `q${i}`;
+            const userAnswer = formData.get(questionKey);
+            const isCorrect = (userAnswer === answersMap[questionKey].correct);
+            
+            payload[`q${i}_ans`] = userAnswer === 'true' ? 'True' : 'False';
+            payload[`q${i}_res`] = isCorrect ? 'O' : 'X';
+
+            if (isCorrect) {
+                score += 25;
+                feedbackHTML += `<li class="correct"><strong>Q${i}: Correct!</strong><br>${answersMap[questionKey].text}</li>`;
+            } else {
+                feedbackHTML += `<li class="incorrect"><strong>Q${i}: Incorrect.</strong><br>You selected ${userAnswer === 'true' ? 'True' : 'False'}. 
+                <span class="correct-answer-hint">Correct Answer: True.</span></li>`;
+            }
+        }
+
+        const satisfaction = formData.get('satisfaction');
+        document.getElementById('satisfaction-result').textContent = satisfaction;
+
+        payload.score = score;
+        payload.satisfaction = satisfaction;
+
+        fetch(scriptURL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json())
+        .then(data => {
+            showResultPage(score, feedbackHTML);
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit Answers";
+        })
+        .catch(error => {
+            showResultPage(score, feedbackHTML);
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit Answers";
+        });
+    });
+
+    function showResultPage(score, feedbackHTML) {
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('feedback-container').innerHTML = feedbackHTML;
+
+        const encouragementEl = document.getElementById('encouragement-text');
+        if (score === 100) {
+            encouragementEl.textContent = "Excellent work! You have a perfect understanding of acupuncture safety!";
+            encouragementEl.style.color = "#28a745"; 
+        } else if (score >= 75) {
+            encouragementEl.textContent = "Great job! You know the precautions very well.";
+            encouragementEl.style.color = "#17a2b8"; 
+        } else if (score >= 50) {
+            encouragementEl.textContent = "Good effort! Please review the correct answers to stay safe during treatments.";
+            encouragementEl.style.color = "#ffc107"; 
+        } else {
+            encouragementEl.textContent = "Thank you for trying! Please carefully read the correct answers above to ensure a safe and comfortable acupuncture experience.";
+            encouragementEl.style.color = "#dc3545"; 
+        }
+
+        localStorage.setItem('tcmQuizParticipantId', currentParticipantId + 1);
+
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+    }
+
+    function resetQuiz() {
+        document.getElementById('quizForm').reset();
+        document.getElementById('quiz-section').style.display = 'block';
+        document.getElementById('result-section').style.display = 'none';
+        window.scrollTo(0, 0);
+        init(); 
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
